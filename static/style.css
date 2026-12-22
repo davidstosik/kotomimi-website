@@ -1,0 +1,40 @@
+@font-face{font-family:Story;src:url(fonts/KotoFraunces-Bold.ttf);font-display:swap}
+@font-face{font-family:Label;src:url(fonts/KotoNunito-Bold.ttf);font-display:swap}
+:root{color-scheme:light dark;--paper:#f9f5e9;--line:#153d3912;--card:#fffef7;--ink:#153d39;--soft:#516c64;--link:#a73a1e;--tape:#f9c264}
+@media(prefers-color-scheme:dark){:root{--paper:#102c29;--line:#f0f2df0d;--card:#203e39;--ink:#f0f2df;--soft:#b8d3c2;--link:#ffaf79;--tape:#b08a4a}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.65 -apple-system,system-ui,"Hiragino Sans",sans-serif;
+ background:linear-gradient(#0000 25px,var(--line) 0) 0 0/100% 26px,linear-gradient(90deg,#0000 25px,var(--line) 0) 0 0/26px 100%,var(--paper)}
+.wrap{max-width:43rem;margin:auto;padding:20px 20px 40px}.wrap.wide{max-width:66rem}
+header,nav,footer{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+header{justify-content:space-between;margin-bottom:44px}.wide header{margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font:26px/1.2 Story,serif;color:inherit;text-decoration:none}
+:lang(ja) .brand,:lang(ja) h1,:lang(ja) h2{font-family:"Hiragino Sans",sans-serif;font-weight:700}
+.brand img{width:38px;height:38px;border-radius:9px}
+a{color:var(--link)}nav a,footer a{display:inline-block;padding:9px 0;font-family:Label,"Hiragino Sans",sans-serif}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:3px}
+.page{position:relative;padding:44px clamp(20px,6vw,46px) 34px;background:var(--card);border-radius:3px;box-shadow:0 3px 14px #00181822}
+.page:before{content:"";position:absolute;top:-15px;left:50%;width:124px;height:32px;margin-left:-62px;transform:rotate(-2deg);
+ background:repeating-linear-gradient(115deg,#ffffff38 0 6px,#0000 6px 14px),var(--tape)}
+h1{margin:0 0 14px;font:clamp(30px,7vw,42px)/1.2 Story,serif;text-wrap:balance}
+h2{margin:38px 0 6px;font:23px/1.35 Story,serif}h3{margin:24px 0 2px;font-size:17px}
+p{margin:0 0 12px;overflow-wrap:break-word}.page .lead{font-size:19px;color:var(--soft)}.date{margin-top:36px;color:var(--soft);font-size:15px}
+footer{margin-top:26px;justify-content:center;color:var(--soft);font-size:15px}
+/* Home: the App Store screenshots' green page, taped headline and phone. */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:24px 48px;align-items:center;padding:52px clamp(24px,6vw,72px) 0;overflow:hidden;
+ border-radius:18px;color:#fff5dc;background:radial-gradient(90% 120% at 40% 35%,#17564b,#0c4139)}
+.hero h1{font-size:clamp(35px,4.6vw,50px);white-space:nowrap;margin:0 0 30px}
+.hero h1 span{display:inline-block;margin-top:8px;padding:.1em .45em .16em;color:#0a3933;transform:rotate(-1.5deg);
+ background:repeating-linear-gradient(115deg,#ffffff38 0 5px,#0000 5px 12px) left/18px 100% no-repeat,repeating-linear-gradient(115deg,#ffffff38 0 5px,#0000 5px 12px) right/18px 100% no-repeat,linear-gradient(#ffd081,#f9c264)}
+:lang(ja) .hero h1{font-size:clamp(28px,4vw,42px)}:lang(ja){word-break:auto-phrase}
+.hero p{max-width:27em}.hero .lead{font-size:20px}.hero .needs{color:#cfe0d2;font-size:15px}
+.hero div{padding-bottom:52px}
+.store{display:inline-block;margin:14px 0 12px;font:18px/1.3 Label,"Hiragino Sans",sans-serif;color:#fac474}
+a.store{padding:13px 22px;border-radius:12px;color:#0a3933;background:#fff5dc;text-decoration:none}
+.phone{display:block;object-fit:cover;width:100%;max-width:300px;height:auto;margin:0 auto;padding:7px;border-radius:15.5%/7.2%;background:#111210;box-shadow:0 0 0 2px #d8cbb5,0 0 0 3px #4c4841,0 10px 26px #04171355}
+.hero .phone{align-self:end;margin-bottom:-90px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 40px;margin:64px 0}
+.steps h2{margin:26px 0 6px;text-wrap:balance}.steps .phone{max-width:250px}
+.page.keep{max-width:43rem;margin:0 auto}.keep h2{margin-top:0;font-size:28px}.keep p:last-child{margin:22px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:760px){.hero h1{font-size:min(8.4vw,46px)}:lang(ja) .hero h1{font-size:min(7.6vw,40px)}.hero,.steps{grid-template-columns:1fr}.hero{padding-top:36px}.hero div{padding-bottom:8px}.hero .phone{max-width:250px}
+ .steps{max-width:25rem;margin:52px auto}.steps .phone{max-width:230px}}
